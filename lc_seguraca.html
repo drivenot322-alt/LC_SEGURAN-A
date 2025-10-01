@@ -1,0 +1,374 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LC SEGURANCA - Protecao Patrimonial Personalizada</title>
+    <!-- Carrega o Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Cores baseadas no logo (Verde e Dourado) */
+        :root {
+            --color-primary: #044A1B; /* Verde Escuro */
+            --color-accent: #FFB800; /* Dourado/Laranja */
+            --color-secondary: #057A27; /* Verde Claro */
+            --color-dark: #1A1A1A;
+            --color-whatsapp: #25D366; /* Cor oficial do WhatsApp */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-dark);
+            color: white;
+            line-height: 1.6;
+        }
+        .bg-primary { background-color: var(--color-primary); }
+        .text-accent { color: var(--color-accent); }
+        .border-accent { border-color: var(--color-accent); }
+        .bg-secondary { background-color: var(--color-secondary); }
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: var(--color-dark);
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        .btn-primary:hover {
+            background-color: #FFCF40;
+            transform: translateY(-2px);
+        }
+        .form-input {
+            background-color: #2c2c2c;
+            border: 1px solid #444;
+            color: white;
+            transition: border-color 0.3s;
+        }
+        .form-input:focus {
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 1px var(--color-accent);
+        }
+        
+        /* Estilo do Botao Flutuante do WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background-color: var(--color-whatsapp);
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease-in-out;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        .whatsapp-icon {
+            width: 30px;
+            height: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabecalho (Header) -->
+    <header class="bg-primary shadow-xl sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo e Nome da Empresa -->
+            <div class="flex items-center space-x-3">
+                <!-- Simbolo do Emblema da LC SEGURANCA -->
+                <img 
+                    src="uploaded:IMG-20240617-WA0035.jpg" 
+                    alt="Emblema LC SEGURANCA com Aguia" 
+                    class="w-12 h-12 object-contain rounded-full border-2 border-accent"
+                    onerror="this.onerror=null; this.src='https://placehold.co/48x48/044A1B/FFB800?text=LC'"
+                >
+                <h1 class="text-3xl font-extrabold text-accent">LC SEGURANCA</h1>
+            </div>
+            <!-- Botao de Contato Rapido e Orcamento -->
+            <div class="flex items-center space-x-4">
+                <a href="https://wa.me/5591986265554?text=Ola%2C%20gostaria%20de%20solicitar%20um%20orcamento%20para%20seguranca%20patrimonial." target="_blank" class="hidden md:flex items-center space-x-2 text-white hover:text-accent transition duration-300">
+                    <!-- Icone do WhatsApp (SVG) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="w-5 h-5">
+                        <path d="M380.9 97.1C339.4 55.4 283.8 32 225.5 32c-122.9 0-222 98.9-222 220.3 0 35.3 10.3 68.7 29.8 96.9l-34.7 127.3 130.6-32.5c26.7 14.5 57.6 22 90.1 22h.2c122.5 0 221.7-98.9 221.7-220.3 0-58.4-23.4-114-64.8-155.7zM225.5 448c-30.8 0-60-8.2-85.3-23.7l-72 18 18.5-67.9c-19.1-29.2-29-62.7-29-98.4 0-101.4 82.2-184.3 183-184.3s183 82.9 183 184.3-82.2 184.3-183 184.3zm100.2-132.8c-1.4-2.8-5-4.4-7.5-5.6-2.5-1.2-15.5-7.7-18-8.5-2.5-.8-4.4-1.2-7.5 1.2s-11.4 15.5-13.9 18.7-4.8 3.4-9.2 1.2c-4.4-2.2-18.7-6.9-35.8-22.1-13.1-11.6-21.9-26-24.5-30.3-2.5-4.4-.3-6.9 2.2-9.2 2-1.8 4.4-4.8 6.7-7.2s2.9-4.2 4.4-7c1.5-2.8.8-5.3-.4-7.5-1.2-2.2-7.5-18-10.4-24.4-2.9-6.4-5.8-5.4-7.5-5.4s-3.7-.2-5.7-.2c-2 0-5.2.8-8 4-2.8 3.2-10.7 10.4-10.7 25.4 0 15 11 29.4 12.6 31.4 1.6 2 21.2 32.5 51.5 45.4 7.6 3.2 14.3 5 19.2 6.4 7.6 2.2 14.5 1.9 20-1.8 5.6-3.7 15.5-16 19.8-23.4s4.4-11.6 3.1-13.9z"/>
+                    </svg>
+                    <span class="text-sm font-semibold">(91) 98626-5554</span>
+                </a>
+                <a href="#orcamento" class="hidden sm:inline-block btn-primary px-4 py-2 rounded-lg font-semibold text-sm shadow-md">
+                    SOLICITAR ORCAMENTO
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Botao Flutuante do WhatsApp -->
+    <a href="https://wa.me/5591986265554?text=Ola%2C%20gostaria%20de%20solicitar%20um%20orcamento%20para%20seguranca%20patrimonial." target="_blank" class="whatsapp-float">
+        <!-- Icone do WhatsApp (SVG) -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="whatsapp-icon">
+            <path d="M380.9 97.1C339.4 55.4 283.8 32 225.5 32c-122.9 0-222 98.9-222 220.3 0 35.3 10.3 68.7 29.8 96.9l-34.7 127.3 130.6-32.5c26.7 14.5 57.6 22 90.1 22h.2c122.5 0 221.7-98.9 221.7-220.3 0-58.4-23.4-114-64.8-155.7zM225.5 448c-30.8 0-60-8.2-85.3-23.7l-72 18 18.5-67.9c-19.1-29.2-29-62.7-29-98.4 0-101.4 82.2-184.3 183-184.3s183 82.9 183 184.3-82.2 184.3-183 184.3zm100.2-132.8c-1.4-2.8-5-4.4-7.5-5.6-2.5-1.2-15.5-7.7-18-8.5-2.5-.8-4.4-1.2-7.5 1.2s-11.4 15.5-13.9 18.7-4.8 3.4-9.2 1.2c-4.4-2.2-18.7-6.9-35.8-22.1-13.1-11.6-21.9-26-24.5-30.3-2.5-4.4-.3-6.9 2.2-9.2 2-1.8 4.4-4.8 6.7-7.2s2.9-4.2 4.4-7c1.5-2.8.8-5.3-.4-7.5-1.2-2.2-7.5-18-10.4-24.4-2.9-6.4-5.8-5.4-7.5-5.4s-3.7-.2-5.7-.2c-2 0-5.2.8-8 4-2.8 3.2-10.7 10.4-10.7 25.4 0 15 11 29.4 12.6 31.4 1.6 2 21.2 32.5 51.5 45.4 7.6 3.2 14.3 5 19.2 6.4 7.6 2.2 14.5 1.9 20-1.8 5.6-3.7 15.5-16 19.8-23.4s4.4-11.6 3.1-13.9z"/>
+        </svg>
+    </a>
+
+    <!-- Secao Principal - Hero -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center">
+            <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black mb-4 leading-tight">
+                Protecao <span class="text-accent">Patrimonial</span> de Alto Nivel.
+            </h2>
+            <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
+                Especialistas em seguranca para **Postos, Condominios, Hoteis e Seguranca Privada**. Nossa missao e a sua tranquilidade.
+            </p>
+            <a href="#orcamento" class="btn-primary inline-block px-8 py-4 rounded-xl text-lg font-bold shadow-lg transform hover:scale-105 transition duration-300">
+                MONTE SEU SERVICO AGORA
+            </a>
+        </div>
+    </main>
+
+    <!-- Secao de Servicos -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 bg-secondary rounded-xl my-12">
+        <h3 class="text-3xl font-bold text-white mb-10 text-center">Nossos Pilares de Atuacao</h3>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Cartao 1: Condominios -->
+            <div class="p-6 bg-primary rounded-xl shadow-2xl hover:bg-opacity-90 transition duration-300">
+                <p class="text-2xl font-semibold text-accent mb-3">Condominios</p>
+                <p class="text-gray-200 text-sm">Controle de acesso rigoroso, portaria remota e seguranca 24h para residenciais e comerciais.</p>
+            </div>
+            <!-- Cartao 2: Hoteis -->
+            <div class="p-6 bg-primary rounded-xl shadow-2xl hover:bg-opacity-90 transition duration-300">
+                <p class="text-2xl font-semibold text-accent mb-3">Hoteis & Eventos</p>
+                <p class="text-gray-200 text-sm">Seguranca discreta e eficiente para garantir a experiencia e a protecao de hospedes e eventos.</p>
+            </div>
+            <!-- Cartao 3: Postos de Servico -->
+            <div class="p-6 bg-primary rounded-xl shadow-2xl hover:bg-opacity-90 transition duration-300">
+                <p class="text-2xl font-semibold text-accent mb-3">Postos & Comercio</p>
+                <p class="text-gray-200 text-sm">Vigilancia ostensiva e monitoramento para coibir furtos e garantir a seguranca de funcionarios.</p>
+            </div>
+            <!-- Cartao 4: Seguranca Privada -->
+            <div class="p-6 bg-primary rounded-xl shadow-2xl hover:bg-opacity-90 transition duration-300">
+                <p class="text-2xl font-semibold text-accent mb-3">Seguranca Privada</p>
+                <p class="text-gray-200 text-sm">Escolta, seguranca pessoal e planejamento de risco para individuos e bens de alto valor.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Secao de Orcamento Personalizado (Formulario) -->
+    <section id="orcamento" class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h3 class="text-4xl font-black text-center mb-4">
+            <span class="text-accent">Seu</span> Orcamento Personalizado
+        </h3>
+        <p class="text-center text-gray-300 mb-10">
+            Defina exatamente o que voce precisa. Clique no botao para nos enviar os detalhes via WhatsApp!
+        </p>
+
+        <form id="quoteForm" class="bg-primary p-6 sm:p-10 rounded-2xl shadow-2xl">
+            
+            <!-- Grupo 1: Contato e Local -->
+            <div class="grid sm:grid-cols-2 gap-6 mb-8">
+                <div>
+                    <label for="clientName" class="block text-sm font-medium text-gray-200 mb-1">Seu Nome / Nome da Empresa</label>
+                    <input type="text" id="clientName" name="clientName" required class="form-input w-full p-3 rounded-lg" placeholder="Seu nome ou LC Condominio">
+                </div>
+                <div>
+                    <label for="clientEmail" class="block text-sm font-medium text-gray-200 mb-1">Email para Contato</label>
+                    <input type="email" id="clientEmail" name="clientEmail" required class="form-input w-full p-3 rounded-lg" placeholder="contato@exemplo.com">
+                </div>
+            </div>
+
+            <!-- NOVO CAMPO: Setor de Atuacao -->
+            <div class="mb-8">
+                <label for="serviceSector" class="block text-sm font-medium text-gray-200 mb-1">Setor de Atuacao</label>
+                <select id="serviceSector" name="serviceSector" required class="form-input w-full p-3 rounded-lg appearance-none">
+                    <option value="">-- Selecione o tipo de local --</option>
+                    <option value="Condominio">Condominio</option>
+                    <option value="Hotel/Evento">Hotel / Evento</option>
+                    <option value="Posto/Comercio">Posto / Comercio</option>
+                    <option value="Seguranca Pessoal">Seguranca Pessoal (Privada)</option>
+                </select>
+            </div>
+
+            <hr class="border-t border-secondary my-8">
+
+            <!-- Grupo 2: Equipe de Seguranca -->
+            <h4 class="text-xl font-bold text-accent mb-4">Equipe de Vigilancia</h4>
+            <div class="grid sm:grid-cols-2 gap-6 mb-8">
+                <div>
+                    <label for="numGuards" class="block text-sm font-medium text-gray-200 mb-1">Quantos Agentes Fixos (Segurancas)</label>
+                    <input type="number" id="numGuards" name="numGuards" required min="1" value="1" class="form-input w-full p-3 rounded-lg">
+                </div>
+                <div>
+                    <label for="shiftType" class="block text-sm font-medium text-gray-200 mb-1">Jornada de Trabalho (Horas)</label>
+                    <select id="shiftType" name="shiftType" required class="form-input w-full p-3 rounded-lg appearance-none">
+                        <option value="8 horas">8 horas</option>
+                        <option value="12 horas">12 horas</option>
+                        <option value="24 horas">24 horas (Escala Completa)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grupo 3: Ronda e Cobertura -->
+            <h4 class="text-xl font-bold text-accent mb-4">Ronda e Monitoramento</h4>
+            <div class="grid sm:grid-cols-2 gap-6 mb-8">
+                
+                <!-- Tipo de Ronda -->
+                <fieldset class="p-4 border border-secondary rounded-lg">
+                    <legend class="text-sm font-medium text-gray-200 px-2">Tipo de Ronda</legend>
+                    <div class="mt-2 space-y-2">
+                        <label class="flex items-center space-x-2">
+                            <input type="radio" name="patrolType" value="Ronda Motorizada (Carro)" class="text-accent bg-gray-700 border-gray-600 focus:ring-accent" checked>
+                            <span class="text-gray-200">Ronda Motorizada (Carro)</span>
+                        </label>
+                        <label class="flex items-center space-x-2">
+                            <input type="radio" name="patrolType" value="Ronda Tatica (Moto)" class="text-accent bg-gray-700 border-gray-600 focus:ring-accent">
+                            <span class="text-gray-200">Ronda Tatica (Moto)</span>
+                        </label>
+                        <label class="flex items-center space-x-2">
+                            <input type="radio" name="patrolType" value="Ronda a Pe (Vigilancia Interna)" class="text-accent bg-gray-700 border-gray-600 focus:ring-accent">
+                            <span class="text-gray-200">Ronda a Pe (Vigilancia Interna)</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Cameras e Feriados -->
+                <fieldset class="space-y-4">
+                    <div class="p-4 border border-secondary rounded-lg">
+                        <label for="cameras" class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-200">Deseja Cameras de Monitoramento?</span>
+                            <input type="checkbox" id="cameras" name="cameras" class="w-5 h-5 text-accent rounded bg-gray-700 border-gray-600 focus:ring-accent">
+                        </label>
+                    </div>
+
+                    <div class="p-4 border border-secondary rounded-lg">
+                        <label for="holidays" class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-200">Cobertura em Finais de Semana / Feriados?</span>
+                            <input type="checkbox" id="holidays" name="holidays" class="w-5 h-5 text-accent rounded bg-gray-700 border-gray-600 focus:ring-accent">
+                        </label>
+                    </div>
+                </fieldset>
+            </div>
+
+            <!-- Campo de Observacoes -->
+            <div class="mb-8">
+                <label for="observations" class="block text-sm font-medium text-gray-200 mb-1">Detalhes Adicionais / Observacoes (Opcional)</label>
+                <textarea id="observations" name="observations" rows="4" class="form-input w-full p-3 rounded-lg" placeholder="Ex: Area de 500m², 3 portoes de acesso, foco em prevencao de roubo de veiculos..."></textarea>
+            </div>
+
+            <!-- Botao de Envio/WhatsApp -->
+            <button type="submit" class="btn-primary w-full py-3 rounded-lg text-lg font-bold shadow-xl">
+                ENVIAR DETALHES VIA WHATSAPP
+            </button>
+        </form>
+
+        <!-- Area de Resultado do Orcamento (Modal/Mensagem) -->
+        <div id="quoteResult" class="mt-8 p-6 bg-secondary rounded-xl hidden">
+            <h4 class="text-2xl font-bold text-accent mb-3">Solicitacao Quase Completa!</h4>
+            <p class="text-gray-200 mb-4">O seu pedido foi preparado. Clique no botao abaixo para nos enviar os detalhes **diretamente no WhatsApp** e finalize sua solicitacao!</p>
+            <div id="quoteSummary" class="text-gray-300 space-y-1 text-sm border-t border-b border-gray-600 py-3 mb-4">
+                <!-- O resumo da solicitacao sera inserido aqui pelo JavaScript -->
+            </div>
+            <div class="mt-4 flex justify-center">
+                 <!-- Este link sera preenchido dinamicamente pelo JS -->
+                 <a id="whatsappLink" href="#" target="_blank" class="flex items-center justify-center space-x-2 bg-white text-dark py-3 px-6 rounded-full font-bold hover:bg-gray-200 transition text-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="w-5 h-5 text-green-600">
+                        <path d="M380.9 97.1C339.4 55.4 283.8 32 225.5 32c-122.9 0-222 98.9-222 220.3 0 35.3 10.3 68.7 29.8 96.9l-34.7 127.3 130.6-32.5c26.7 14.5 57.6 22 90.1 22h.2c122.5 0 221.7-98.9 221.7-220.3 0-58.4-23.4-114-64.8-155.7zM225.5 448c-30.8 0-60-8.2-85.3-23.7l-72 18 18.5-67.9c-19.1-29.2-29-62.7-29-98.4 0-101.4 82.2-184.3 183-184.3s183 82.9 183 184.3-82.2 184.3-183 184.3zm100.2-132.8c-1.4-2.8-5-4.4-7.5-5.6-2.5-1.2-15.5-7.7-18-8.5-2.5-.8-4.4-1.2-7.5 1.2s-11.4 15.5-13.9 18.7-4.8 3.4-9.2 1.2c-4.4-2.2-18.7-6.9-35.8-22.1-13.1-11.6-21.9-26-24.5-30.3-2.5-4.4-.3-6.9 2.2-9.2 2-1.8 4.4-4.8 6.7-7.2s2.9-4.2 4.4-7c1.5-2.8.8-5.3-.4-7.5-1.2-2.2-7.5-18-10.4-24.4-2.9-6.4-5.8-5.4-7.5-5.4s-3.7-.2-5.7-.2c-2 0-5.2.8-8 4-2.8 3.2-10.7 10.4-10.7 25.4 0 15 11 29.4 12.6 31.4 1.6 2 21.2 32.5 51.5 45.4 7.6 3.2 14.3 5 19.2 6.4 7.6 2.2 14.5 1.9 20-1.8 5.6-3.7 15.5-16 19.8-23.4s4.4-11.6 3.1-13.9z"/>
+                    </svg>
+                    <span>ENVIAR SOLICITACAO COMPLETA</span>
+                 </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodape -->
+    <footer class="bg-primary py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <p>&copy; 2024 LC SEGURANCA. Todos os direitos reservados.</p>
+            <div class="mt-4 flex justify-center items-center space-x-4">
+                <p class="text-sm font-medium">Fale Conosco:</p>
+                <a href="https://wa.me/5591986265554?text=Ola%2C%20gostaria%20de%20solicitar%20um%20orcamento%20para%20seguranca%20patrimonial." target="_blank" class="flex items-center space-x-2 text-white hover:text-accent transition duration-300">
+                    <!-- Icone do WhatsApp (SVG) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="w-4 h-4 text-white">
+                        <path d="M380.9 97.1C339.4 55.4 283.8 32 225.5 32c-122.9 0-222 98.9-222 220.3 0 35.3 10.3 68.7 29.8 96.9l-34.7 127.3 130.6-32.5c26.7 14.5 57.6 22 90.1 22h.2c122.5 0 221.7-98.9 221.7-220.3 0-58.4-23.4-114-64.8-155.7zM225.5 448c-30.8 0-60-8.2-85.3-23.7l-72 18 18.5-67.9c-19.1-29.2-29-62.7-29-98.4 0-101.4 82.2-184.3 183-184.3s183 82.9 183 184.3-82.2 184.3-183 184.3zm100.2-132.8c-1.4-2.8-5-4.4-7.5-5.6-2.5-1.2-15.5-7.7-18-8.5-2.5-.8-4.4-1.2-7.5 1.2s-11.4 15.5-13.9 18.7-4.8 3.4-9.2 1.2c-4.4-2.2-18.7-6.9-35.8-22.1-13.1-11.6-21.9-26-24.5-30.3-2.5-4.4-.3-6.9 2.2-9.2 2-1.8 4.4-4.8 6.7-7.2s2.9-4.2 4.4-7c1.5-2.8.8-5.3-.4-7.5-1.2-2.2-7.5-18-10.4-24.4-2.9-6.4-5.8-5.4-7.5-5.4s-3.7-.2-5.7-.2c-2 0-5.2.8-8 4-2.8 3.2-10.7 10.4-10.7 25.4 0 15 11 29.4 12.6 31.4 1.6 2 21.2 32.5 51.5 45.4 7.6 3.2 14.3 5 19.2 6.4 7.6 2.2 14.5 1.9 20-1.8 5.6-3.7 15.5-16 19.8-23.4s4.4-11.6 3.1-13.9z"/>
+                    </svg>
+                    <span class="font-semibold">(91) 98626-5554</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // O NOVO NUMERO DE TELEFONE
+        const NEW_PHONE_NUMBER = '5591986265554';
+        const WHATSAPP_BASE_URL = `https://wa.me/${NEW_PHONE_NUMBER}?text=`;
+
+        document.getElementById('quoteForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Impede o envio padrao do formulario
+
+            const form = event.target;
+            const clientName = form.clientName.value;
+            const clientEmail = form.clientEmail.value;
+            // Novo campo capturado
+            const serviceSector = form.serviceSector.value; 
+            const numGuards = form.numGuards.value;
+            const shiftType = form.shiftType.value;
+            // Pega o valor do radio button selecionado
+            const patrolType = document.querySelector('input[name="patrolType"]:checked').value;
+            // Corrigido 'Nao' e 'Cameras'
+            const cameras = form.cameras.checked ? 'Sim (CFTV)' : 'Nao';
+            const holidays = form.holidays.checked ? 'Sim' : 'Nao';
+            const observations = form.observations.value || 'Nenhuma observacao adicional fornecida.';
+
+            // 1. Montar a Mensagem formatada para o WhatsApp
+            const whatsappMessage = `
+*SOLICITACAO DE ORCAMENTO LC SEGURANCA*
+----------------------------------------
+*Cliente:* ${clientName}
+*Email (p/ Proposta):* ${clientEmail}
+*Setor de Atuacao:* ${serviceSector}
+----------------------------------------
+
+*DETALHES DO SERVICO*
+----------------------------------------
+*Agentes Fixos:* ${numGuards}
+*Jornada:* ${shiftType}
+*Tipo de Ronda:* ${patrolType}
+*Cameras/Monitoramento:* ${cameras}
+*Cobertura Fim de Semana/Feriados:* ${holidays}
+
+*Observacoes Adicionais:*
+${observations}
+`;
+            // Codifica a mensagem para URL
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            const whatsappURL = WHATSAPP_BASE_URL + encodedMessage;
+
+
+            // 2. Exibir o Resumo na Area de Resultado (feedback visual)
+            const summaryHTML = `
+                <p><strong>Setor:</strong> ${serviceSector}</p>
+                <p><strong>Cliente:</strong> ${clientName}</p>
+                <p><strong>Email:</strong> ${clientEmail}</p>
+                <p><strong>Agentes Solicitados:</strong> ${numGuards} Agente(s)</p>
+                <p><strong>Ronda:</strong> ${patrolType}</p>
+                <p><strong>Cameras:</strong> ${cameras}</p>
+                <p><strong>Observacoes:</strong> ${observations.substring(0, 50)}...</p>
+            `;
+
+            // Atualiza a area de resultado
+            document.getElementById('quoteSummary').innerHTML = summaryHTML;
+            document.getElementById('quoteResult').classList.remove('hidden');
+
+            // 3. Atualiza o link de WhatsApp no botao de finalizacao
+            document.getElementById('whatsappLink').href = whatsappURL;
+
+            // Rolar a tela para o resultado
+            document.getElementById('orcamento').scrollIntoView({ behavior: 'smooth' });
+
+            // Limpa o formulario
+            form.reset();
+        });
+    </script>
+</body>
+</html>
